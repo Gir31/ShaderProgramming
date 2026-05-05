@@ -16,6 +16,9 @@
     <Filter Include="소스 파일\Shaders">
       <UniqueIdentifier>{aa86e47f-445f-4440-9a76-173363b46c4e}</UniqueIdentifier>
     </Filter>
+    <Filter Include="소스 파일\Textures">
+      <UniqueIdentifier>{556c5df4-0644-42a2-9cb1-434c7d9d6e88}</UniqueIdentifier>
+    </Filter>
   </ItemGroup>
   <ItemGroup>
     <Text Include="ReadMe.txt" />
@@ -30,6 +33,9 @@
     <ClInclude Include="Renderer.h">
       <Filter>헤더 파일</Filter>
     </ClInclude>
+    <ClInclude Include="LoadPng.h">
+      <Filter>헤더 파일</Filter>
+    </ClInclude>
   </ItemGroup>
   <ItemGroup>
     <ClCompile Include="stdafx.cpp">
@@ -39,6 +45,9 @@
       <Filter>소스 파일</Filter>
     </ClCompile>
     <ClCompile Include="Renderer.cpp">
+      <Filter>소스 파일</Filter>
+    </ClCompile>
+    <ClCompile Include="LoadPng.cpp">
       <Filter>소스 파일</Filter>
     </ClCompile>
   </ItemGroup>
@@ -61,5 +70,43 @@
     <None Include="Shaders\Prac.vs">
       <Filter>소스 파일\Shaders</Filter>
     </None>
+  </ItemGroup>
+  <ItemGroup>
+    <Image Include="Textures\0.png">
+      <Filter>소스 파일\Textures</Filter>
+    </Image>
+    <Image Include="Textures\1.png">
+      <Filter>소스 파일\Textures</Filter>
+    </Image>
+    <Image Include="Textures\2.png">
+      <Filter>소스 파일\Textures</Filter>
+    </Image>
+    <Image Include="Textures\3.png">
+      <Filter>소스 파일\Textures</Filter>
+    </Image>
+    <Image Include="Textures\4.png">
+      <Filter>소스 파일\Textures</Filter>
+    </Image>
+    <Image Include="Textures\5.png">
+      <Filter>소스 파일\Textures</Filter>
+    </Image>
+    <Image Include="Textures\6.png">
+      <Filter>소스 파일\Textures</Filter>
+    </Image>
+    <Image Include="Textures\7.png">
+      <Filter>소스 파일\Textures</Filter>
+    </Image>
+    <Image Include="Textures\8.png">
+      <Filter>소스 파일\Textures</Filter>
+    </Image>
+    <Image Include="Textures\9.png">
+      <Filter>소스 파일\Textures</Filter>
+    </Image>
+    <Image Include="Textures\Numbers.png">
+      <Filter>소스 파일\Textures</Filter>
+    </Image>
+    <Image Include="Textures\rgb.png">
+      <Filter>소스 파일\Textures</Filter>
+    </Image>
   </ItemGroup>
 </Project>

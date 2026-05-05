@@ -1,44 +1,47 @@
-﻿  stdafx.cpp
-  Renderer.cpp
-D:\4-1\셰이더프로그래밍\ShaderProgramming\SimpleGame\Renderer.cpp(16,12): warning C4244: '인수': 'time_t'에서 'unsigned int'(으)로 변환하면서 데이터가 손실될 수 있습니다.
+﻿  Renderer.cpp
+D:\ShaderProgramming\SimpleGame\Renderer.cpp(19,12): warning C4244: '인수': 'time_t'에서 'unsigned int'(으)로 변환하면서 데이터가 손실될 수 있습니다.
   (소스 파일 '/Renderer.cpp'을(를) 컴파일하는 중)
   
-D:\4-1\셰이더프로그래밍\ShaderProgramming\SimpleGame\Renderer.cpp(74,13): warning C4305: '초기화 중': 'double'에서 'float'(으)로 잘립니다.
+D:\ShaderProgramming\SimpleGame\Renderer.cpp(85,56): warning C4244: '인수': 'GLuint'에서 'GLfloat'(으)로 변환하면서 데이터가 손실될 수 있습니다.
   (소스 파일 '/Renderer.cpp'을(를) 컴파일하는 중)
   
-D:\4-1\셰이더프로그래밍\ShaderProgramming\SimpleGame\Renderer.cpp(105,21): warning C4267: '=': 'size_t'에서 'GLint'(으)로 변환하면서 데이터가 손실될 수 있습니다.
+D:\ShaderProgramming\SimpleGame\Renderer.cpp(86,56): warning C4244: '인수': 'GLuint'에서 'GLfloat'(으)로 변환하면서 데이터가 손실될 수 있습니다.
   (소스 파일 '/Renderer.cpp'을(를) 컴파일하는 중)
   
-D:\4-1\셰이더프로그래밍\ShaderProgramming\SimpleGame\Renderer.cpp(231,11): warning C4305: '+=': 'double'에서 'float'(으)로 잘립니다.
+D:\ShaderProgramming\SimpleGame\Renderer.cpp(114,13): warning C4305: '초기화 중': 'double'에서 'float'(으)로 잘립니다.
   (소스 파일 '/Renderer.cpp'을(를) 컴파일하는 중)
   
-D:\4-1\셰이더프로그래밍\ShaderProgramming\SimpleGame\Renderer.cpp(329,58): warning C4267: '인수': 'size_t'에서 'GLsizei'(으)로 변환하면서 데이터가 손실될 수 있습니다.
+D:\ShaderProgramming\SimpleGame\Renderer.cpp(145,21): warning C4267: '=': 'size_t'에서 'GLint'(으)로 변환하면서 데이터가 손실될 수 있습니다.
   (소스 파일 '/Renderer.cpp'을(를) 컴파일하는 중)
   
-D:\4-1\셰이더프로그래밍\ShaderProgramming\SimpleGame\Renderer.cpp(330,59): warning C4267: '인수': 'size_t'에서 'GLsizei'(으)로 변환하면서 데이터가 손실될 수 있습니다.
+D:\ShaderProgramming\SimpleGame\Renderer.cpp(271,11): warning C4305: '+=': 'double'에서 'float'(으)로 잘립니다.
   (소스 파일 '/Renderer.cpp'을(를) 컴파일하는 중)
   
-D:\4-1\셰이더프로그래밍\ShaderProgramming\SimpleGame\Renderer.cpp(331,58): warning C4267: '인수': 'size_t'에서 'GLsizei'(으)로 변환하면서 데이터가 손실될 수 있습니다.
+D:\ShaderProgramming\SimpleGame\Renderer.cpp(369,58): warning C4267: '인수': 'size_t'에서 'GLsizei'(으)로 변환하면서 데이터가 손실될 수 있습니다.
   (소스 파일 '/Renderer.cpp'을(를) 컴파일하는 중)
   
-D:\4-1\셰이더프로그래밍\ShaderProgramming\SimpleGame\Renderer.cpp(332,57): warning C4267: '인수': 'size_t'에서 'GLsizei'(으)로 변환하면서 데이터가 손실될 수 있습니다.
+D:\ShaderProgramming\SimpleGame\Renderer.cpp(370,59): warning C4267: '인수': 'size_t'에서 'GLsizei'(으)로 변환하면서 데이터가 손실될 수 있습니다.
   (소스 파일 '/Renderer.cpp'을(를) 컴파일하는 중)
   
-D:\4-1\셰이더프로그래밍\ShaderProgramming\SimpleGame\Renderer.cpp(333,58): warning C4267: '인수': 'size_t'에서 'GLsizei'(으)로 변환하면서 데이터가 손실될 수 있습니다.
+D:\ShaderProgramming\SimpleGame\Renderer.cpp(371,58): warning C4267: '인수': 'size_t'에서 'GLsizei'(으)로 변환하면서 데이터가 손실될 수 있습니다.
   (소스 파일 '/Renderer.cpp'을(를) 컴파일하는 중)
   
-D:\4-1\셰이더프로그래밍\ShaderProgramming\SimpleGame\Renderer.cpp(334,58): warning C4267: '인수': 'size_t'에서 'GLsizei'(으)로 변환하면서 데이터가 손실될 수 있습니다.
+D:\ShaderProgramming\SimpleGame\Renderer.cpp(372,57): warning C4267: '인수': 'size_t'에서 'GLsizei'(으)로 변환하면서 데이터가 손실될 수 있습니다.
   (소스 파일 '/Renderer.cpp'을(를) 컴파일하는 중)
   
-D:\4-1\셰이더프로그래밍\ShaderProgramming\SimpleGame\Renderer.cpp(383,57): warning C4267: '인수': 'size_t'에서 'GLsizei'(으)로 변환하면서 데이터가 손실될 수 있습니다.
+D:\ShaderProgramming\SimpleGame\Renderer.cpp(373,58): warning C4267: '인수': 'size_t'에서 'GLsizei'(으)로 변환하면서 데이터가 손실될 수 있습니다.
   (소스 파일 '/Renderer.cpp'을(를) 컴파일하는 중)
   
-D:\4-1\셰이더프로그래밍\ShaderProgramming\SimpleGame\Renderer.cpp(395,58): warning C4267: '인수': 'size_t'에서 'GLsizei'(으)로 변환하면서 데이터가 손실될 수 있습니다.
+D:\ShaderProgramming\SimpleGame\Renderer.cpp(374,58): warning C4267: '인수': 'size_t'에서 'GLsizei'(으)로 변환하면서 데이터가 손실될 수 있습니다.
   (소스 파일 '/Renderer.cpp'을(를) 컴파일하는 중)
   
-D:\4-1\셰이더프로그래밍\ShaderProgramming\SimpleGame\Renderer.cpp(396,58): warning C4267: '인수': 'size_t'에서 'GLsizei'(으)로 변환하면서 데이터가 손실될 수 있습니다.
+D:\ShaderProgramming\SimpleGame\Renderer.cpp(466,57): warning C4267: '인수': 'size_t'에서 'GLsizei'(으)로 변환하면서 데이터가 손실될 수 있습니다.
   (소스 파일 '/Renderer.cpp'을(를) 컴파일하는 중)
   
-  SimpleGame.cpp
-  코드를 생성하고 있습니다...
-  SimpleGame.vcxproj -> D:\4-1\셰이더프로그래밍\ShaderProgramming\x64\Debug\SimpleGame.exe
+D:\ShaderProgramming\SimpleGame\Renderer.cpp(478,58): warning C4267: '인수': 'size_t'에서 'GLsizei'(으)로 변환하면서 데이터가 손실될 수 있습니다.
+  (소스 파일 '/Renderer.cpp'을(를) 컴파일하는 중)
+  
+D:\ShaderProgramming\SimpleGame\Renderer.cpp(479,58): warning C4267: '인수': 'size_t'에서 'GLsizei'(으)로 변환하면서 데이터가 손실될 수 있습니다.
+  (소스 파일 '/Renderer.cpp'을(를) 컴파일하는 중)
+  
+  SimpleGame.vcxproj -> D:\ShaderProgramming\x64\Debug\SimpleGame.exe

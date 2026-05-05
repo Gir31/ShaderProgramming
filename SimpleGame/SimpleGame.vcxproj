@@ -155,11 +155,13 @@
     <Text Include="ReadMe.txt" />
   </ItemGroup>
   <ItemGroup>
+    <ClInclude Include="LoadPng.h" />
     <ClInclude Include="Renderer.h" />
     <ClInclude Include="stdafx.h" />
     <ClInclude Include="targetver.h" />
   </ItemGroup>
   <ItemGroup>
+    <ClCompile Include="LoadPng.cpp" />
     <ClCompile Include="Renderer.cpp" />
     <ClCompile Include="SimpleGame.cpp" />
     <ClCompile Include="stdafx.cpp">
@@ -176,6 +178,20 @@
     <None Include="Shaders\SolidRect.vs" />
     <None Include="Shaders\Triangle.fs" />
     <None Include="Shaders\Triangle.vs" />
+  </ItemGroup>
+  <ItemGroup>
+    <Image Include="Textures\0.png" />
+    <Image Include="Textures\1.png" />
+    <Image Include="Textures\2.png" />
+    <Image Include="Textures\3.png" />
+    <Image Include="Textures\4.png" />
+    <Image Include="Textures\5.png" />
+    <Image Include="Textures\6.png" />
+    <Image Include="Textures\7.png" />
+    <Image Include="Textures\8.png" />
+    <Image Include="Textures\9.png" />
+    <Image Include="Textures\Numbers.png" />
+    <Image Include="Textures\rgb.png" />
   </ItemGroup>
   <Import Project="$(VCTargetsPath)\Microsoft.Cpp.targets" />
   <ImportGroup Label="ExtensionTargets">

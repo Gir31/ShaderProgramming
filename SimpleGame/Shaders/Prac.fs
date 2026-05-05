@@ -4,6 +4,10 @@ layout(location=0) out vec4 FragColor;
 
 in vec2 v_Tex;
 uniform float u_Time;
+uniform sampler2D u_RGBTex;
+uniform sampler2D u_CurrNumTex;
+uniform sampler2D u_NumsTex;
+uniform int u_InputNum;
 uniform vec4 u_Points[1000];
 
 uniform vec4 u_Color;
@@ -232,7 +236,104 @@ void Flame()
     FragColor = vec4(grey);
 }
 
+void TextureSampling()
+{
+    vec4 c0;
+    vec4 c1;
+    vec4 c2;
+    vec4 c3;
+    vec4 c4;
+
+    float offsetX = 0.01;
+
+    c0 = texture(u_RGBTex, vec2(v_Tex.x - offsetX * 2, v_Tex.y));
+    c1 = texture(u_RGBTex, vec2(v_Tex.x - offsetX * 1, v_Tex.y));
+    c2 = texture(u_RGBTex, vec2(v_Tex.x - offsetX * 0, v_Tex.y));
+    c3 = texture(u_RGBTex, vec2(v_Tex.x + offsetX * 1, v_Tex.y));
+    c4 = texture(u_RGBTex, vec2(v_Tex.x + offsetX * 2, v_Tex.y));
+
+    vec4 sum = c0 + c1 + c2 + c3 + c4;
+    sum = sum / 5;
+
+    FragColor = sum;
+}
+
+void TextureQ1()
+{
+   float tx = v_Tex.x;
+   float ty = 1 - abs((v_Tex.y * 2) - 1);
+
+   vec2 tex = vec2(tx, ty);
+   FragColor = texture(u_RGBTex, tex);
+}
+
+void TextureQ2()
+{
+   float tx = fract(v_Tex.x * 3);
+   float ty = v_Tex.y/3;
+
+   float offsetX = 0;
+   float offsetY = (2 - floor(v_Tex.x * 3))/3;
+
+   vec2 tex = vec2(offsetX + tx, offsetY + ty);
+   FragColor = texture(u_RGBTex, tex);
+}
+
+void TextureQ3()
+{
+   float tx = fract(v_Tex.x * 3);
+   float ty = v_Tex.y/3;
+
+   float offsetX = 0;
+   float offsetY = floor(v_Tex.x * 3)/3;
+
+   vec2 tex = vec2(offsetX + tx, offsetY + ty);
+   FragColor = texture(u_RGBTex, tex);
+}
+
+void TextureQ4()
+{
+   float resolX = 5;
+   float resolY = 3;
+   float shear = 0.5 * u_Time;
+
+   float offsetX = fract(ceil(v_Tex.y * resolY)*shear); //offset
+   float offsetY = 0;
+
+   float tx = fract(v_Tex.x * resolX + offsetX); //range
+   float ty = fract(v_Tex.y * resolY + offsetY);
+
+   vec2 newTex = vec2(tx, ty);
+   FragColor = texture(u_RGBTex, newTex);
+}
+
+void Num()
+{
+   float tx = v_Tex.x;
+   float ty = v_Tex.y;
+
+   float offsetX = 0;
+   float offsetY = 0;
+
+   vec2 tex = vec2(offsetX + tx, offsetY + ty);
+   FragColor = texture(u_CurrNumTex, tex);
+}
+
+void Nums()
+{
+   float index = float(u_InputNum);
+
+   float tx = v_Tex.x / 5;
+   float ty = v_Tex.y / 2;
+
+   float offsetX = fract(index / 5.0);
+   float offsetY = fract(floor(index / 5.0)/2.0);
+
+   vec2 tex = vec2(offsetX + tx, offsetY + ty);
+   FragColor = texture(u_NumsTex, tex);
+}
+
 void main()
 {
-    Flame();
+    Nums();
 }

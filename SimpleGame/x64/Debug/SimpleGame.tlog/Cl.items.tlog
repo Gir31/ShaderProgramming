@@ -1,3 +1,4 @@
-D:\4-1\셰이더프로그래밍\ShaderProgramming\SimpleGame\Renderer.cpp;D:\4-1\셰이더프로그래밍\ShaderProgramming\SimpleGame\x64\Debug\Renderer.obj
-D:\4-1\셰이더프로그래밍\ShaderProgramming\SimpleGame\SimpleGame.cpp;D:\4-1\셰이더프로그래밍\ShaderProgramming\SimpleGame\x64\Debug\SimpleGame.obj
-D:\4-1\셰이더프로그래밍\ShaderProgramming\SimpleGame\stdafx.cpp;D:\4-1\셰이더프로그래밍\ShaderProgramming\SimpleGame\x64\Debug\stdafx.obj
+D:\ShaderProgramming\SimpleGame\LoadPng.cpp;D:\ShaderProgramming\SimpleGame\x64\Debug\LoadPng.obj
+D:\ShaderProgramming\SimpleGame\Renderer.cpp;D:\ShaderProgramming\SimpleGame\x64\Debug\Renderer.obj
+D:\ShaderProgramming\SimpleGame\SimpleGame.cpp;D:\ShaderProgramming\SimpleGame\x64\Debug\SimpleGame.obj
+D:\ShaderProgramming\SimpleGame\stdafx.cpp;D:\ShaderProgramming\SimpleGame\x64\Debug\stdafx.obj

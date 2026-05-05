@@ -2,7 +2,7 @@
 <Project>
   <ProjectOutputs>
     <ProjectOutput>
-      <FullPath>D:\4-1\셰이더프로그래밍\ShaderProgramming\x64\Debug\SimpleGame.exe</FullPath>
+      <FullPath>D:\ShaderProgramming\x64\Debug\SimpleGame.exe</FullPath>
     </ProjectOutput>
   </ProjectOutputs>
   <ContentFiles />

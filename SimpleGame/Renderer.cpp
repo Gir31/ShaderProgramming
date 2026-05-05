@@ -1,5 +1,8 @@
 #include "stdafx.h"
 #include "Renderer.h"
+#include "LoadPng.h"
+#include <assert.h>
+#include "Windows.h"
 
 Renderer::Renderer(int windowSizeX, int windowSizeY)
 {
@@ -22,6 +25,16 @@ void Renderer::Initialize(int windowSizeX, int windowSizeY)
 	m_SolidRectShader = CompileShaders("./Shaders/SolidRect.vs", "./Shaders/SolidRect.fs");
 	m_TriangleShader = CompileShaders("./Shaders/Triangle.vs", "./Shaders/Triangle.fs");
 	m_FSShader = CompileShaders("./Shaders/Prac.vs", "./Shaders/Prac.fs");
+
+	//Load Textures
+	m_RgbTexture = CreatePngTexture("./textures/rgb.png", GL_NEAREST);
+	m_NumsTexture = CreatePngTexture("./textures/numbers.png", GL_NEAREST);
+	for (int i = 0; i < 10; ++i)
+	{
+		std::string path = "./textures/" + std::to_string(i) + ".png";
+		m_NumTexture[i] = CreatePngTexture((char*)path.c_str(), GL_NEAREST);
+	}
+
 	//Create VBOs
 	//CreateVertexBufferObjects();
 	CreateVBO();
@@ -46,6 +59,33 @@ void Renderer::Initialize(int windowSizeX, int windowSizeY)
 		m_RainInfo[index] = sTime;	index++;
 		m_RainInfo[index] = lTime;	index++;
 	}
+}
+
+GLuint Renderer::CreatePngTexture(char* filePath, GLuint samplingMethod)
+{
+	//Load Png
+	std::vector<unsigned char> image;
+
+	unsigned width, height;
+	unsigned error = lodepng::decode(image, width, height, filePath);
+
+	if (error != 0)
+	{
+		std::cout << "PNG image loading failed:" << filePath << std::endl;
+		assert(0);
+	}
+
+	GLuint temp;
+
+	glGenTextures(1, &temp);
+	glBindTexture(GL_TEXTURE_2D, temp);
+	glTexImage2D(GL_TEXTURE_2D, 0, GL_RGBA, width, height, 0, GL_RGBA,
+		GL_UNSIGNED_BYTE, &image[0]);
+
+	glTexParameterf(GL_TEXTURE_2D, GL_TEXTURE_MIN_FILTER, samplingMethod);
+	glTexParameterf(GL_TEXTURE_2D, GL_TEXTURE_MAG_FILTER, samplingMethod);
+
+	return temp;
 }
 
 bool Renderer::IsInitialized()
@@ -370,6 +410,7 @@ void Renderer::CreateVBO()
 	glBufferData(GL_ARRAY_BUFFER, vertices.size() * sizeof(float), vertices.data(), GL_STATIC_DRAW);
 }
 
+int g_CurrNum = 0;
 void Renderer::DrawFS()
 {
 	if (m_FSVBO == 0) return;
@@ -380,6 +421,48 @@ void Renderer::DrawFS()
 
 	glUseProgram(shader);
 	glUniform1f(glGetUniformLocation(shader, "u_Time"), gTime);
+
+	int uRGBTexture = glGetUniformLocation(shader, "u_RGBTex");
+	glUniform1i(uRGBTexture, 0);
+	int uCurrNumTexture = glGetUniformLocation(shader, "u_CurrNumTex");
+	glUniform1i(uCurrNumTexture, g_CurrNum + 2);
+
+	g_CurrNum++;
+	if (g_CurrNum > 9) g_CurrNum = 0;
+	//Sleep(1000);
+
+	int uInputNum = glGetUniformLocation(shader, "u_InputNum");
+	glUniform1i(uInputNum, 5);
+	int uNumsTexture = glGetUniformLocation(shader, "u_NumsTex");
+	glUniform1i(uNumsTexture, 1);
+
+	glActiveTexture(GL_TEXTURE0);
+	glBindTexture(GL_TEXTURE_2D, m_RgbTexture);
+
+	glActiveTexture(GL_TEXTURE1);
+	glBindTexture(GL_TEXTURE_2D, m_NumsTexture);
+
+	glActiveTexture(GL_TEXTURE2);
+	glBindTexture(GL_TEXTURE_2D, m_NumTexture[0]);
+	glActiveTexture(GL_TEXTURE3);
+	glBindTexture(GL_TEXTURE_2D, m_NumTexture[1]);
+	glActiveTexture(GL_TEXTURE4);
+	glBindTexture(GL_TEXTURE_2D, m_NumTexture[2]);
+	glActiveTexture(GL_TEXTURE5);
+	glBindTexture(GL_TEXTURE_2D, m_NumTexture[3]);
+	glActiveTexture(GL_TEXTURE6);
+	glBindTexture(GL_TEXTURE_2D, m_NumTexture[4]);
+	glActiveTexture(GL_TEXTURE7);
+	glBindTexture(GL_TEXTURE_2D, m_NumTexture[5]);
+	glActiveTexture(GL_TEXTURE8);
+	glBindTexture(GL_TEXTURE_2D, m_NumTexture[6]);
+	glActiveTexture(GL_TEXTURE9);
+	glBindTexture(GL_TEXTURE_2D, m_NumTexture[7]);
+	glActiveTexture(GL_TEXTURE10);
+	glBindTexture(GL_TEXTURE_2D, m_NumTexture[8]);
+	glActiveTexture(GL_TEXTURE11);
+	glBindTexture(GL_TEXTURE_2D, m_NumTexture[9]);
+
 	glUniform4fv(glGetUniformLocation(shader, "u_Points"), RainCnt, m_RainInfo);
 
 	int attribPos = glGetAttribLocation(shader, "a_Position");
