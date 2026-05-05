@@ -1,0 +1,37 @@
+{
+  "Version": 1,
+  "WorkspaceRootPath": "D:\\4-1\\\uC170\uC774\uB354\uD504\uB85C\uADF8\uB798\uBC0D\\ShaderProgramming\\",
+  "Documents": [
+    {
+      "AbsoluteMoniker": "D:0:0:{25179D6C-FA85-4619-8EDB-AC241382F6CA}|SimpleGame\\SimpleGame.vcxproj|D:\\4-1\\\uC170\uC774\uB354\uD504\uB85C\uADF8\uB798\uBC0D\\ShaderProgramming\\SimpleGame\\Shaders\\Prac.fs||{3B902123-F8A7-4915-9F01-361F908088D0}",
+      "RelativeMoniker": "D:0:0:{25179D6C-FA85-4619-8EDB-AC241382F6CA}|SimpleGame\\SimpleGame.vcxproj|solutionrelative:SimpleGame\\Shaders\\Prac.fs||{3B902123-F8A7-4915-9F01-361F908088D0}"
+    }
+  ],
+  "DocumentGroupContainers": [
+    {
+      "Orientation": 0,
+      "VerticalTabListWidth": 256,
+      "DocumentGroups": [
+        {
+          "DockedWidth": 200,
+          "SelectedChildIndex": 0,
+          "Children": [
+            {
+              "$type": "Document",
+              "DocumentIndex": 0,
+              "Title": "Prac.fs",
+              "DocumentMoniker": "D:\\4-1\\\uC170\uC774\uB354\uD504\uB85C\uADF8\uB798\uBC0D\\ShaderProgramming\\SimpleGame\\Shaders\\Prac.fs",
+              "RelativeDocumentMoniker": "SimpleGame\\Shaders\\Prac.fs",
+              "ToolTip": "D:\\4-1\\\uC170\uC774\uB354\uD504\uB85C\uADF8\uB798\uBC0D\\ShaderProgramming\\SimpleGame\\Shaders\\Prac.fs",
+              "RelativeToolTip": "SimpleGame\\Shaders\\Prac.fs",
+              "ViewState": "AgIAAMYAAAAAAAAAAAAmwNkAAABHAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.001001|",
+              "WhenOpened": "2026-05-05T07:42:24.607Z",
+              "EditorCaption": ""
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

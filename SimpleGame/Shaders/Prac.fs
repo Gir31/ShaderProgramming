@@ -187,11 +187,17 @@ void MandelbrotFractal()
     FragColor = vec4(color, 1.0);
 }
 
-void main()
+void Flag()
 {
-	float sinValue = sin(v_Tex.x * c_PI * 2);
+    float amp = 0.5;
+    float speed = 4;
+    float sinInput = v_Tex.x * c_PI * 2 - u_Time * speed;
+	float sinValue = v_Tex.x * amp * (((sin(sinInput) + 1) / 2) - 0.5) + 0.5;
+
+      float fWidth = 0.0;
+    float width = 0.5 * mix(1, fWidth, v_Tex.x);
     float grey = 0;
-    if(v_Tex.y < sinValue)
+    if(v_Tex.y < sinValue + width/2 && (v_Tex.y) > sinValue - width/2)
     {
         grey = 1;
     }
@@ -201,4 +207,32 @@ void main()
     }
 
     FragColor = vec4(grey);
+}
+
+void Flame()
+{
+    float amp = 0.5;
+    float speed = 0.5;
+    float newY = 1 - v_Tex.y;
+    float sinInput = newY * c_PI * 2 - u_Time * speed;
+	float sinValue = newY * amp * (((sin(sinInput) + 1) / 2) - 0.5) + 0.5;
+
+    float fWidth = 0.0;
+    float width = 0.5 * mix(fWidth, 1, newY);
+    float grey = 0;
+    if(v_Tex.x < sinValue + width/2 && (v_Tex.x) > sinValue - width/2)
+    {
+        grey = 1;
+    }
+    else{
+        grey = 0;
+        discard;
+    }
+
+    FragColor = vec4(grey);
+}
+
+void main()
+{
+    Flame();
 }
