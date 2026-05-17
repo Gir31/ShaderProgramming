@@ -8,11 +8,20 @@ in vec2 a_Vel;
 in float a_RV;
 in float a_RV1;
 in float a_RV2;
+in vec2 a_Tex;
+in vec3 a_RGB;
 
-out float V_Grey;
+out float v_Grey;
+out vec3 v_Color;
+out vec2 v_Tex;
 
 const float c_PI = 3.141592;
 const vec2 c_G = vec2(0, -9.8);
+
+// 1. 랜덤 값을 생성하는 함수 (GLSL에서 자주 쓰이는 의사 난수 공식)
+float random(float seed) {
+    return fract(sin(seed) * 43758.5453123);
+}
 
 void Sin2(){
 	float t = mod(u_Time*10.0,1.0);
@@ -36,10 +45,6 @@ void Circle(){
     newPosition.w = 1.0; 
     
     gl_Position = newPosition;
-}
-// 1. 랜덤 값을 생성하는 함수 (GLSL에서 자주 쓰이는 의사 난수 공식)
-float random(float seed) {
-    return fract(sin(seed * 12.9898) * 43758.5453123);
 }
 
 // 2. 심장 박동(심전도) 모양을 그려주는 함수
@@ -127,6 +132,8 @@ void Falling()
     else{
         gl_Position = vec4(10000, 0, 0, 1);
     }
+
+    v_Grey = 1.f;
 }
 
 void Thrust(){
@@ -145,7 +152,7 @@ void Thrust(){
 	    newPosition.z = a_Position.z;
         newPosition.w = 1;
 	    gl_Position = newPosition;
-        V_Grey = 1 - t;
+        v_Grey = 1 - t;
     }
     else
     {
@@ -154,73 +161,33 @@ void Thrust(){
    
 }
 
-void RadialFirework()
+void Shape()
 {
-    // 1. 전체 시간 흐름 (mod 없이 영원히 증가, 폭죽 하나당 2.5초 주기)
-    float t_raw = u_Time * 0.4;
-    float t_loop = mod(t_raw + a_RV, 1.0); // 0.0 ~ 1.0 사이로 무한 루프
-    
-    // 2. 폭죽의 역할 분담 (a_RV2 < 0.2: 발사체, a_RV2 >= 0.2: 폭발 잔상)
-    // 20%의 파티클만 발사체로 사용하고 80%는 나중에 터지는 잔상으로 대기
-    bool isLauncher = a_RV2 < 0.2;
-    
-    // 3. 폭발 높이 및 타이밍 결정
-    // a_RV1을 이용해 각 폭죽마다 랜덤한 폭발 높이 부여 (0.3 ~ 0.8)
-    float burstHeight = 0.3 + a_RV1 * 0.5;
-    
-    // 폭발 타이밍 (a_RV를 이용해 미세한 시차 부여)
-    float burstTime = 0.5 + a_RV * 0.1;
-    
-    // 현재 파티클의 진행 상태 판정 (t < burstTime: 상승, t >= burstTime: 폭발)
-    bool isBurst = t_loop >= burstTime;
-    
-    vec2 finalPos;
-    float scale = 1.0;
+    float lifeTime = 0.5 + 5.0 * a_RV;
+    float startTime = a_RV1 * 5.0;
 
-    if (!isBurst) {
-        // --- [단계 1: 발사 및 상승 (Launch)] ---
-        // 발사체 파티클만 중앙에서 수직 상승
-        float rise = smoothstep(0.0, burstTime, t_loop) * burstHeight;
-        finalPos = vec2((a_RV1 - 0.5) * 0.2, rise - 0.5); // x축은 중앙 부근, y축은 아래에서 상승
-        
-        // 상승 중에는 작은 빛 형태 유지
-        scale = 0.1 + (isLauncher ? 0.3 : 0.0);
-        V_Grey = isLauncher ? 1.0 : 0.0; // 발사체만 밝게 빛남
-    } 
-    else {
-        // --- [단계 2: 방사형 폭발 (Burst)] ---
-        // 폭발 후 경과 시간 계산
-        float t_after = (t_loop - burstTime) / (1.0 - burstTime);
-        
-        // a_RV2를 이용해 360도 방사형 각도 계산 (가로 폭 조정)
-        float theta = a_RV2 * c_PI * 4.0; // RV2가 0.2~1.0이므로 0.8*4*PI = 약 3.2PI (충분히 360도 커버)
-        
-        // a_Vel을 기반으로 터지는 폭발 속도 계산 (a_Mass를 이용해 잔상마다 속도 차이)
-        float splashSpeed = (1.0 + a_Mass * 2.0);
-        float spreadRadius = t_after * splashSpeed;
-        
-        // 방사형 위치 계산
-        finalPos.x = sin(theta) * spreadRadius;
-        finalPos.y = cos(theta) * spreadRadius;
-        
-        // 폭발 위치 합산 (폭발 높이 + x축 오프셋)
-        finalPos.x += (a_RV1 - 0.5) * 0.2;
-        finalPos.y += burstHeight - 0.5;
-        
-        // 중력의 영향 (시간이 지날수록 아래로 처짐)
-        finalPos.y += c_G.y * t_after * t_after * 0.1;
+    float newTime = u_Time - startTime;
+    if(newTime > 0)
+    {
+        float t = fract(newTime/lifeTime) * lifeTime;
+        float tt = t*t;
 
-        // 시간에 따른 소멸 (Fade out)
-        // 처음에 밝게 터졌다가 서서히 사라짐 (pow를 써서 끝부분에 가파르게 소멸)
-        scale = 1.0 - pow(t_after, 2.0);
-        V_Grey = scale; 
+        float newX = a_Position.x + (a_Vel.x * t) * 0.1;
+        float newY = a_Position.y + (a_Vel.y * t) * 0.1;
+        gl_Position = vec4(newX, newY, 0, 1);
+        v_Grey = 1 - fract(newTime/lifeTime);
     }
-
-    // 최종 좌표 결정
-    gl_Position = vec4(finalPos + a_Position.xy * scale * 0.1, 0.0, 1.0);
+    else
+    {
+        gl_Position = vec4(-10000, 0, 0, 1);
+        v_Grey = 1;
+    }
+    
+    v_Color = a_RGB;
+    v_Tex = a_Tex;
 }
 
 void main()
 {
-    Thrust();
+    Shape();
 }

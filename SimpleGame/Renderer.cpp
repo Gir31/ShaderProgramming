@@ -37,8 +37,8 @@ void Renderer::Initialize(int windowSizeX, int windowSizeY)
 
 	//Create VBOs
 	//CreateVertexBufferObjects();
-	CreateVBO();
-	//sGenParticles(10000);
+	//CreateVBO();
+	GenParticles(1000);
 
 	/*if (m_SolidRectShader > 0 && m_VBORect > 0)
 	{
@@ -303,28 +303,34 @@ void Renderer::GenParticles(int Num)
 	m_ParticleVertexCount = Num * 6;
 
 	std::vector<float> vertices;
-	float size = 0.02f;
+	float size = 0.1f;
 	float spread = 1.0f;
 
 	for (int i = 0; i < Num; ++i)
 	{
-		float vx = (((float)rand() / (float)RAND_MAX) * 2.0f - 1.0f) * spread;
-		float vy = ((float)rand() / (float)RAND_MAX) * 2.0f - 1.0f;
+		float vx = -3.0f + static_cast<float>(rand()) / static_cast<float>(RAND_MAX) * 6.0f;
+		float vy = -3.0f + static_cast<float>(rand()) / static_cast<float>(RAND_MAX) * 6.0f;
+
 		float mass = 1.0f;
-		float RV = ((float)rand() / (float)RAND_MAX);
-		float RV1 = ((float)rand() / (float)RAND_MAX);
-		float RV2 = ((float)rand() / (float)RAND_MAX);
+
+		float RV = static_cast<float>(rand()) / static_cast<float>(RAND_MAX);
+		float RV1 = static_cast<float>(rand()) / static_cast<float>(RAND_MAX);
+		float RV2 = static_cast<float>(rand()) / static_cast<float>(RAND_MAX);
+
+		float R = static_cast<float>(rand()) / static_cast<float>(RAND_MAX);
+		float G = static_cast<float>(rand()) / static_cast<float>(RAND_MAX);
+		float B = static_cast<float>(rand()) / static_cast<float>(RAND_MAX);
 
 		float halfSize = size / 2.0f;
 
 		float p[] = {
-			-halfSize, -halfSize, 0.0f, mass, vx, vy, RV, RV1, RV2,
-			 halfSize, -halfSize, 0.0f, mass, vx, vy, RV, RV1, RV2,
-			 halfSize,  halfSize, 0.0f, mass, vx, vy, RV, RV1, RV2,
+			-halfSize, -halfSize, 0.0f, mass, vx, vy, RV, RV1, RV2, 0.f, 1.f, R, G, B,
+			 halfSize, -halfSize, 0.0f, mass, vx, vy, RV, RV1, RV2, 1.f, 1.f, R, G, B,
+			 halfSize,  halfSize, 0.0f, mass, vx, vy, RV, RV1, RV2, 1.f, 0.f, R, G, B,
 
-			-halfSize, -halfSize, 0.0f, mass, vx, vy, RV, RV1, RV2,
-			 halfSize,  halfSize, 0.0f, mass, vx, vy, RV, RV1, RV2,
-			-halfSize,  halfSize, 0.0f, mass, vx, vy, RV, RV1, RV2,
+			-halfSize, -halfSize, 0.0f, mass, vx, vy, RV, RV1, RV2, 0.f, 1.f, R, G, B,
+			 halfSize,  halfSize, 0.0f, mass, vx, vy, RV, RV1, RV2, 1.f, 0.f, R, G, B,
+			-halfSize,  halfSize, 0.0f, mass, vx, vy, RV, RV1, RV2, 0.f, 0.f, R, G, B,
 		};
 
 		for (int j = 0; j < sizeof(p)/sizeof(float); ++j) {
@@ -343,7 +349,10 @@ void Renderer::DrawParticles()
 {
 	if (m_ParticleVBO == 0) return;
 
-	gTime += 0.0005f;
+	glEnable(GL_BLEND);
+	glBlendFunc(GL_SRC_ALPHA, GL_ONE_MINUS_SRC_ALPHA);
+
+	gTime += 0.005f;
 
 	glUseProgram(m_TriangleShader);
 	glUniform1f(glGetUniformLocation(m_TriangleShader, "u_Time"), gTime);
@@ -354,6 +363,8 @@ void Renderer::DrawParticles()
 	int attribRV = glGetAttribLocation(m_TriangleShader, "a_RV");
 	int attribRV1 = glGetAttribLocation(m_TriangleShader, "a_RV1");
 	int attribRV2 = glGetAttribLocation(m_TriangleShader, "a_RV2");
+	int attribTex = glGetAttribLocation(m_TriangleShader, "a_Tex");
+	int attribColor = glGetAttribLocation(m_TriangleShader, "a_RGB");
 
 	glEnableVertexAttribArray(attribPos);
 	glEnableVertexAttribArray(attribMass);
@@ -361,17 +372,21 @@ void Renderer::DrawParticles()
 	glEnableVertexAttribArray(attribRV);
 	glEnableVertexAttribArray(attribRV1);
 	glEnableVertexAttribArray(attribRV2);
+	glEnableVertexAttribArray(attribTex);
+	glEnableVertexAttribArray(attribColor);
 
 	glBindBuffer(GL_ARRAY_BUFFER, m_ParticleVBO);
 
-	size_t stride = sizeof(float) * 9;
+	size_t stride = sizeof(float) * 14;
 
 	glVertexAttribPointer(attribPos, 3, GL_FLOAT, GL_FALSE, stride, (void*)0);
 	glVertexAttribPointer(attribMass, 1, GL_FLOAT, GL_FALSE, stride, (void*)(sizeof(float) * 3));
 	glVertexAttribPointer(attribVel, 2, GL_FLOAT, GL_FALSE, stride, (void*)(sizeof(float) * 4));
 	glVertexAttribPointer(attribRV, 1, GL_FLOAT, GL_FALSE, stride, (void*)(sizeof(float) * 6));
 	glVertexAttribPointer(attribRV1, 1, GL_FLOAT, GL_FALSE, stride, (void*)(sizeof(float) * 7));
-	glVertexAttribPointer(attribRV2, 1, GL_FLOAT, GL_FALSE, stride, (void*)(sizeof(float) * 7));
+	glVertexAttribPointer(attribRV2, 1, GL_FLOAT, GL_FALSE, stride, (void*)(sizeof(float) * 8));
+	glVertexAttribPointer(attribTex, 2, GL_FLOAT, GL_FALSE, stride, (void*)(sizeof(float) * 9));
+	glVertexAttribPointer(attribColor, 3, GL_FLOAT, GL_FALSE, stride, (void*)(sizeof(float) * 11));
 
 	glDrawArrays(GL_TRIANGLES, 0, m_ParticleVertexCount);
 
@@ -381,6 +396,10 @@ void Renderer::DrawParticles()
 	glDisableVertexAttribArray(attribRV);
 	glDisableVertexAttribArray(attribRV1);
 	glDisableVertexAttribArray(attribRV2);
+	glDisableVertexAttribArray(attribTex);
+	glDisableVertexAttribArray(attribColor);
+
+	glDisable(GL_BLEND);
 }
 
 void Renderer::CreateVBO()
