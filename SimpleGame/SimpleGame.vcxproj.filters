@@ -70,6 +70,12 @@
     <None Include="Shaders\Prac.vs">
       <Filter>소스 파일\Shaders</Filter>
     </None>
+    <None Include="Shaders\Dummy.fs">
+      <Filter>소스 파일\Shaders</Filter>
+    </None>
+    <None Include="Shaders\Dummy.vs">
+      <Filter>소스 파일\Shaders</Filter>
+    </None>
   </ItemGroup>
   <ItemGroup>
     <Image Include="Textures\0.png">
